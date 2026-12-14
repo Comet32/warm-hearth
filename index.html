@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0706">
+  <title>炉边 · 进来暖和一下</title>
+  <meta name="description" content="外面很冷。进来坐，炉火马上就旺。一间可以添柴的 3D 壁炉小屋。">
+  <meta property="og:title" content="炉边 · 进来暖和一下">
+  <meta property="og:description" content="外面零下十二度。进来坐，炉火马上就旺。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="一间有壁炉的小木屋，窗外在下雪"></canvas>
+
+  <section id="intro" aria-live="polite">
+    <div class="intro-inner">
+      <p class="eyebrow">冬夜 · 屋外 −12°C · 小雪</p>
+      <h1>进来坐，<br>火马上就旺。</h1>
+      <p class="sub">风正紧，屋里也只有 6°C。<br>把手伸过来，我们一起等它暖起来。</p>
+      <button id="go" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 3.2-1.8 4.8-1.8 7.6 0 1.3.8 2.2 1.8 2.2 1.2 0 2-1 1.7-2.8 2.6 1.6 4.3 4.3 4.3 7A6 6 0 0 1 6 16c0-4.6 4.4-6.5 6-14z"/></svg><span>正在搬柴火…</span></button>
+      <p class="tip">建议打开声音，戴上耳机更暖</p>
+    </div>
+  </section>
+
+  <div id="hud" hidden>
+    <header class="brand"><b>炉边</b><i>By the Hearth</i></header>
+    <button id="sound" type="button" aria-pressed="true" aria-label="关闭声音">
+      <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <div class="thermo">
+      <div class="bar"><i id="fill"></i></div>
+      <div class="read">
+        <div class="t-in"><span id="tin">6.0</span><small>°C</small></div>
+        <div class="t-label">室内</div>
+        <div class="t-out">屋外 −12°C · 小雪</div>
+      </div>
+    </div>
+    <p id="hint">轻点屏幕添一把柴 · 拖动看看四周</p>
+    <p id="toast" role="status"></p>
+  </div>
+
+  <div class="no-webgl-msg">你的浏览器暂时不支持 WebGL，炉火点不起来。<br>换个新一点的浏览器试试吧。</div>
+  <noscript><div class="no-webgl-msg" style="display:flex">需要开启 JavaScript 才能生火。</div></noscript>
+
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>

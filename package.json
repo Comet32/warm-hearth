@@ -1,0 +1,19 @@
+{
+  "name": "warm-hearth",
+  "version": "1.0.0",
+  "description": "炉边 · 一间可以添柴的 3D 壁炉小屋",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --target=es2020 --outfile=dist/main.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true
+}
